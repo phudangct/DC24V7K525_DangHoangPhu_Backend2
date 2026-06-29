@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const contactsRouter = require("./app/routes/contact.route");
 const ApiError = require("./app/api-error");
+const userRouter = require("./app/routes/user.route");
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/contacts", contactsRouter);
+
+app.use("/api/users", userRouter);
 
 // handle 404 response
 app.use((req, res, next) => {
